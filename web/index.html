@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交我同行 · 学业与生涯助手</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<nav><div class="brand"><span class="mark">交</span> 交我同行</div><span id="status" role="status">正在连接…</span><button id="new-session">＋ 新对话</button></nav>
+<div class="layout">
+<main>
+<section id="intro">
+<div class="eyebrow">上海交通大学 · 学业与生涯助手</div>
+<h1>今天想先解决什么？</h1>
+<p>查教务通知，理清课程安排，或把一个目标拆成这周能做的事。</p>
+<div class="examples">
+<button data-q="我走错了高数考场，已经迟到 8 分钟，怎么办？"><b>考试应急 ↗</b>走错考场怎么办？</button>
+<button data-q="2027 年春季选课的试选和海选有什么区别？试选结果会保留吗？"><b>课程安排 ↗</b>试选结果会保留吗？</button>
+<button data-q="我是大二学生，每周有 5 小时，想从 NLP 开始做科研。帮我排一周入门计划，怎么参与 PRP？"><b>科研入门 ↗</b>每周 5 小时怎么入门？</button>
+<button data-q="我想找第一份算法实习，每周能投入 6 小时，帮我制定第一周计划。"><b>实习准备 ↗</b>第一周从哪开始？</button>
+</div>
+</section>
+<div id="messages" aria-live="polite"></div>
+<form id="chat"><textarea id="question" rows="2" maxlength="4000" aria-label="你的问题" placeholder="输入问题，或接着上一轮补充条件…" required></textarea>
+<div class="compose-bottom"><label class="offline"><input id="offline" type="checkbox">仅本地检索</label><small>Enter 发送 · Shift + Enter 换行</small><button id="send" disabled>发送 ↑</button></div></form>
+<p id="privacy" class="hint">一般问题和背景由 ChatAnywhere 处理。含“水源”“内推”或“招聘”的问题仅在本机检索。</p>
+<div id="related-topics" hidden></div>
+<details id="catalog"><summary>水源原帖索引 <span id="catalog-count"></span></summary>
+<p class="hint">搜索本机收录的标题和主题词。目录含求助帖，结论和招聘状态请登录水源核对。超过 45 天的岗位在招聘目录中标为历史线索。</p>
+<div class="forum-links" id="sections"></div>
+<form id="catalog-search"><input aria-label="检索水源目录" placeholder="搜索课程、岗位或方向，如线代、搜推、上海" maxlength="120"><button>检索</button></form>
+<div id="catalog-tags" class="forum-links"></div>
+<p id="catalog-info" class="hint" role="status"></p><div id="catalog-list"></div>
+<div class="forum-links"><button id="prev">上一页</button><button id="next">下一页</button></div>
+<details id="catalog-tools"><summary>导入已脱敏目录</summary>
+<p class="hint">仅导入获准在本机使用的 JSON 数组。每行依次为话题号、日期、分类、脱敏标题和主题词。重复话题保留原记录。</p>
+<form id="catalog-import"><textarea rows="3" aria-label="已脱敏目录数据" required></textarea>
+<button>导入本机目录</button><small id="import-status" role="status"></small></form></details></details>
+</main>
+<aside>
+<details id="profile-box"><summary>我的背景 <span id="identity">按需填写</span></summary>
+<form id="profile"><label>学院 / 专业<input name="college" maxlength="80" placeholder="数学科学学院 / 数学"></label>
+<div class="pair"><label>入学年份<input name="cohort" placeholder="2024" pattern="20[0-9]{2}" maxlength="4"></label><label>每周小时<input name="weekly_hours" type="number" min="0" max="168" step="any" placeholder="6"></label></div>
+<label>目标<input name="goal" maxlength="200" placeholder="科研、实习或稳妥毕业"></label>
+<details><summary>考试补充条件</summary><label>考试类型<input name="course_type"></label><label>原因<input name="reason"></label><label>考试进度<input name="exam_phase"></label></details></form></details>
+<details id="analysis"><summary>NLP 分析 <span id="intent">查看处理过程</span></summary>
+<div id="analysis-body"><p class="hint">提问后可查看分词、意图、提取到的条件和证据排名。勾选「仅本地检索」即可离线演示。</p></div></details>
+<section><h2>依据与经验</h2><p id="coverage" class="hint"></p><div id="evidence"></div></section>
+<section><h2>行动清单 <span id="progress"></span></h2><div id="tasks"></div><form id="task-form"><input aria-label="新任务" id="task-title" required maxlength="300" placeholder="记下要做的事"><button aria-label="添加任务">＋</button></form></section>
+<details id="water"><summary>水源经验库 <span id="water-count"></span></summary>
+<p class="hint">试试问“水源上有哪些选课经验？” 查看本机笔记和相关板块。进入<a href="https://shuiyuan.sjtu.edu.cn/" target="_blank" rel="noreferrer">水源社区 ↗</a>需本人登录。此处仅保存自写或获准使用的经验，各会话共用，相同链接会更新。</p>
+<div id="note-queries" class="forum-links">
+<button type="button" data-q="水源上大一新生选课怎么选老师？">新生选课</button>
+<button type="button" data-q="水源上有什么本科科研入门经验？">科研入门</button>
+<button type="button" data-q="水源上有哪些跨专业保研经验？">跨专业保研</button>
+<button type="button" data-q="水源上第一份实习怎么找？">第一份实习</button>
+<button type="button" data-q="水源上模电期末怎么复习？">模电备考</button>
+<button type="button" data-q="水源上读博选导师要考虑什么？">读博与就业</button>
+<button type="button" data-q="水源上有哪些上海的算法实习招聘？">上海算法实习</button>
+</div>
+<label>筛选笔记<input id="filter-notes" placeholder="分类、课程或关键词"></label>
+<div id="notes"></div>
+<form id="note"><label>话题链接<input type="url" name="url" required placeholder="https://shuiyuan.sjtu.edu.cn/t/…"></label>
+<label>主题<input name="title" required maxlength="120" placeholder="高数选课经验"></label>
+<label>关键词<input name="keywords" maxlength="120" placeholder="选课 高数 课程评价"></label>
+<label>经验类型<input name="case_type" maxlength="120" placeholder="个人复盘、讨论建议、结果未确认等"></label>
+<label>脱敏摘要<textarea name="text" required maxlength="1800" rows="4" placeholder="问题、背景、做法与后续结果"></textarea></label>
+<label>原帖日期（可选）<input name="published_at" type="date"></label>
+<div class="pair"><label>适用学院<input name="college" placeholder="可选"></label><label>入学年份<input name="cohort" pattern="20[0-9]{2}" placeholder="可选"></label></div>
+<label>使用依据<input name="permission_note" required maxlength="120" placeholder="例如本人投稿，仅供本机使用"></label>
+<button>保存到本机</button><p id="note-status" role="status"></p></form></details>
+</aside></div></body></html>
