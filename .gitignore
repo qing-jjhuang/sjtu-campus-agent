@@ -1,0 +1,17 @@
+.env
+runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+
+tmp/
+.env.*
+!.env.example
+*.sqlite*
+*.dpapi
+*.log
+*.onnx
+*.pem
+*.key
+*.zip

@@ -1,0 +1,8 @@
+numpy==1.26.4
+scikit-learn==1.6.1
+setuptools>=69,<81
+jieba==0.42.1
+onnxruntime==1.22.1
+tokenizers==0.21.4
+requests>=2.31,<3
+pywin32>=306; sys_platform == "win32"
